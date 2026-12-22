@@ -18,7 +18,7 @@
 # derivative works, so patching their source is not permitted.
 clangStdenv.mkDerivation rec {
   pname = "lsfg-vk";
-  version = "2.0.0-unstable-2026-12-21";
+  version = "2.1.0-unstable-2026-12-22";
 
   # Upstream left GitHub on 2026-08-27; the GitHub repo is frozen at a migration
   # notice and its source was removed. The advertised Codeberg mirror is not
@@ -26,8 +26,8 @@ clangStdenv.mkDerivation rec {
   # live source. The cgit web path is NOT cloneable; the .git suffix is.
   src = fetchgit {
     url = "https://git.lsfg-vk.dev/lsfg-vk.git";
-    rev = "fdd6e9bf5936cf2dc8666df8151bea972e8a8b86";
-    hash = "sha256-GCKspJCVNCc/ziwCjcFJ8Q2LC5yYL2aUcsCuZ+F2Ajc=";
+    rev = "c75507c6896ca57c65aac4f90f655f5f8814be4b";
+    hash = "sha256-ESEhMBocJssqVzHKRC5w+AnSwo3b4SBgnp1VVxwCoqk=";
   };
 
   nativeBuildInputs = [
