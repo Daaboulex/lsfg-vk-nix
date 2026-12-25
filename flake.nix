@@ -1,5 +1,5 @@
 {
-  description = "Lossless Scaling Frame Generation for Linux (Vulkan layer + UI)";
+  description = "Lossless Scaling Frame Generation for Linux (Vulkan layer, UI and CLI)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -113,7 +113,7 @@
           apps.lsfg-vk-cli = {
             type = "app";
             program = "${self'.packages.lsfg-vk}/bin/lsfg-vk-cli";
-            meta.description = "Command-line configurator for the lsfg-vk Lossless Scaling frame-generation Vulkan layer";
+            meta.description = "Validates, benchmarks and debugs the lsfg-vk Lossless Scaling frame-generation Vulkan layer";
           };
           apps.default = self'.apps.lsfg-vk-ui;
         };

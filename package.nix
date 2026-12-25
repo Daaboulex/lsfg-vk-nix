@@ -14,10 +14,7 @@ stdenv.mkDerivation rec {
   pname = "lsfg-vk";
   version = "2.1.0-unstable-2026-12-22";
 
-  # Upstream left GitHub on 2026-08-27; the GitHub repo is frozen at a migration
-  # notice and its source was removed. The advertised Codeberg mirror is not
-  # syncing (still at its initial commit), so this self-hosted remote is the only
-  # live source. The cgit web path is NOT cloneable; the .git suffix is.
+  # why: this server is upstream's only public source, and it serves clones only under the .git suffix
   src = fetchgit {
     url = "https://git.lsfg-vk.dev/lsfg-vk.git";
     rev = "c75507c6896ca57c65aac4f90f655f5f8814be4b";
