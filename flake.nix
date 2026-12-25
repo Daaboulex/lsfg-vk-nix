@@ -94,15 +94,10 @@
               touch "$out"
             '';
 
-          checks.gui-starts-bare =
-            (inputs.std.lib.guiStartsBare {
-              inherit pkgs;
-              app = self'.packages.lsfg-vk;
-            }).overrideAttrs
-              (previous: {
-                # why: Qt Quick draws with OpenGL, whose driver comes from the system and not from a package
-                nativeBuildInputs = previous.nativeBuildInputs ++ [ pkgs.mesa.llvmpipeHook ];
-              });
+          checks.gui-starts-bare = inputs.std.lib.guiStartsBare {
+            inherit pkgs;
+            app = self'.packages.lsfg-vk;
+          };
 
           apps.lsfg-vk-ui = {
             type = "app";
