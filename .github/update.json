@@ -15,6 +15,9 @@
     "args": null,
     "check": "elf"
   },
+  "alsoInNixpkgs": {
+    "lsfg-vk": "Follows upstream's master branch instead of its releases, with the layer, the command line tool and the window in one package."
+  },
   "description": "lsfg-vk packaged for NixOS - Vulkan frame-generation layer + Qt6 UI/CLI via Lossless Scaling",
   "topics": [
     "nix",
