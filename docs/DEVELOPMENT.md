@@ -26,9 +26,9 @@ when any of these stops holding:
 - The licence is `licenses.cc-by-nc-nd-40`.
 - The source is fetched from `https://git.lsfg-vk.dev/lsfg-vk.git`.
 
-`smoke` confirms that `bin/lsfg-vk-ui` exists in the built package and is
-executable. The package is a Vulkan layer and a Qt6 UI, with no headless
-binary to run, so the check stops there.
+`smoke` runs `lsfg-vk-cli validate` on a valid and on an invalid configuration,
+which needs no GPU, and confirms that `bin/lsfg-vk-ui` exists in the built
+package and is executable. Nothing starts the UI or loads the layer.
 
 ## How the package is updated
 

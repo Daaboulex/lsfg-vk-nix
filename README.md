@@ -8,9 +8,10 @@ by THS. It is for people who own Lossless Scaling on Steam, and it covers
 native Linux games and Windows games run through Wine or Proton.
 
 The flake is set up for `x86_64-linux` and `aarch64-linux`, on nixos-unstable.
-Its checks build the package and confirm that `lsfg-vk-ui` is in the result.
-Nothing in this repository runs the layer in a game, so no GPU, game or machine
-is recorded here as tried.
+Its checks build the package, run `lsfg-vk-cli validate` on a sample
+configuration and confirm that `lsfg-vk-ui` is in the result. Nothing in this
+repository runs the layer in a game, so no GPU, game or machine is recorded
+here as tried.
 
 ## What you get
 

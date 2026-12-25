@@ -74,12 +74,36 @@
               '';
             };
 
-          # Vulkan layer + Qt6 UI: no headless binary to run (update.json
-          # verify = elf); the smoke check asserts the UI binary is present.
-          checks.smoke = pkgs.runCommand "lsfg-vk-smoke" { } ''
-            test -x ${self'.packages.lsfg-vk}/bin/lsfg-vk-ui
-            touch "$out"
-          '';
+          checks.smoke =
+            let
+              configWithMultiplier =
+                multiplier:
+                pkgs.writeText "conf.toml" ''
+                  version = 2
+
+                  [global]
+
+                  [[profile]]
+                  name = "vkcube"
+                  active_in = "vkcube"
+                  multiplier = ${toString multiplier}
+                '';
+            in
+            pkgs.runCommand "lsfg-vk-smoke" { } ''
+              test -x ${self'.packages.lsfg-vk}/bin/lsfg-vk-ui
+
+              cli=${self'.packages.lsfg-vk}/bin/lsfg-vk-cli
+              $cli validate --config ${configWithMultiplier 2}
+
+              status=0
+              $cli validate --config ${configWithMultiplier 0} || status=$?
+              if [ "$status" -ne 1 ]; then
+                echo "lsfg-vk-cli validate exited $status on a profile with multiplier 0, which upstream refuses with 1"
+                exit 1
+              fi
+
+              touch "$out"
+            '';
 
           apps.lsfg-vk-ui = {
             type = "app";
