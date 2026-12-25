@@ -15,7 +15,7 @@ releases it, and puts all three in one package. Its overlay replaces nixpkgs'
 
 The flake is set up for `x86_64-linux` and `aarch64-linux`, on nixos-unstable.
 Its checks build the package, run `lsfg-vk-cli validate` on a sample
-configuration and confirm that `lsfg-vk-ui` is in the result. Nothing in this
+configuration and confirm that `lsfg-vk-ui` opens its window. Nothing in this
 repository runs the layer in a game, so no GPU, game or machine is recorded
 here as tried.
 

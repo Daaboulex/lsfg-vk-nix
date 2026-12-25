@@ -14,7 +14,7 @@ CI runs on every push to `main` and on pull requests, from
 
 ## The checks this repository adds
 
-Both are defined in [flake.nix](../flake.nix), next to the shared checks that
+They are defined in [flake.nix](../flake.nix), next to the shared checks that
 come from the packaging standard.
 
 `no-derivative-works` holds the package to lsfg-vk's licence, CC BY-NC-ND 4.0.
@@ -28,7 +28,10 @@ when any of these stops holding:
 
 `smoke` runs `lsfg-vk-cli validate` on a valid and on an invalid configuration,
 which needs no GPU, and confirms that `bin/lsfg-vk-ui` exists in the built
-package and is executable. Nothing starts the UI or loads the layer.
+package and is executable.
+
+`gui-starts-bare` confirms that `lsfg-vk-ui` opens its window in a session
+without a desktop, drawing with Mesa's software OpenGL. Nothing loads the layer.
 
 ## How the package is updated
 
