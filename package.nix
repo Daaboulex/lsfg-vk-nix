@@ -1,6 +1,6 @@
 {
   lib,
-  clangStdenv,
+  stdenv,
   fetchgit,
   cmake,
   pkg-config,
@@ -10,13 +10,7 @@
   qt6,
 }:
 
-# Built with clang, not the default gcc. Upstream builds with clang (its
-# cmake/Diagnostics.cmake only wires clang-tidy for Clang), and gcc 15 rejects
-# hooks.cpp's brace-init of vk::Extent2D as ambiguous against three operator=
-# candidates in their VENDORED thirdparty/vulkan/vulkan.hpp. Switching our
-# toolchain is the only fix available: the CC BY-NC-ND licence forbids
-# derivative works, so patching their source is not permitted.
-clangStdenv.mkDerivation rec {
+stdenv.mkDerivation rec {
   pname = "lsfg-vk";
   version = "2.1.0-unstable-2026-12-22";
 

@@ -130,6 +130,4 @@ lsfg-vk (upstream) is
 [CC BY-NC-ND 4.0](https://git.lsfg-vk.dev/lsfg-vk/plain/LICENSE.txt).
 NonCommercial and NoDerivatives both fail the FSF criteria, so nixpkgs marks
 this unfree. NoDerivatives also means this package must never patch upstream
-source: a patched build is a derivative work. It builds with clang because
-gcc 15 rejects `hooks.cpp`, and changing the toolchain is permitted where
-changing their source is not.
+source: a patched build is a derivative work.

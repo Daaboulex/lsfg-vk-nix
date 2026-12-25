@@ -23,8 +23,6 @@ these stops holding:
 - The package does not patch the source. No `patches`, `postPatch`, `prePatch`
   or `substituteInPlace`. lsfg-vk is CC BY-NC-ND 4.0, and NoDerivatives means a
   modified build may not be distributed.
-- It builds with `clangStdenv`. gcc 15 rejects `hooks.cpp`, and the licence
-  rules out patching it, so the toolchain is what changes.
 - The licence is `licenses.cc-by-nc-nd-40`.
 - The source is named as `git.lsfg-vk.dev`.
 
