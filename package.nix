@@ -60,6 +60,18 @@ stdenv.mkDerivation rec {
       --prefix LD_LIBRARY_PATH : "${vulkan-loader}/lib"
   '';
 
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+    cd "$NIX_BUILD_TOP/$sourceRoot"
+    rm -r "$cmakeBuildDir"
+    if ! diff -r "$src" .; then
+      echo "the source that was compiled is not the one upstream published, see the difference above. lsfg-vk is CC BY-NC-ND 4.0: NoDerivatives means a modified build may not be distributed. Change the toolchain or dependencies instead, or take it upstream"
+      exit 1
+    fi
+    runHook postInstallCheck
+  '';
+
   meta = with lib; {
     description = "Vulkan frame generation layer using Lossless Scaling (requires owning Lossless Scaling on Steam)";
     longDescription = ''

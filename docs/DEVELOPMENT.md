@@ -21,8 +21,8 @@ come from the packaging standard.
 NoDerivatives means a modified build may not be distributed. The check fails
 when any of these stops holding:
 
-- The source that is compiled is the source that was fetched. The check builds
-  the package and compares the two trees, so it sees an edit made in any phase.
+- The source that is compiled is the source that was fetched. The package
+  compares the two trees after its build, so it sees an edit made in any phase.
 - The licence is `licenses.cc-by-nc-nd-40`.
 - The source is fetched from `https://git.lsfg-vk.dev/lsfg-vk.git`.
 

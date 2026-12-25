@@ -61,18 +61,7 @@
               "package.nix names a licence other than licenses.cc-by-nc-nd-40, the one lsfg-vk is published under";
             assert lib.assertMsg (lsfg-vk.src.url == "https://git.lsfg-vk.dev/lsfg-vk.git")
               "package.nix fetches lsfg-vk from somewhere other than https://git.lsfg-vk.dev/lsfg-vk.git, upstream's only public source";
-            lsfg-vk.overrideAttrs {
-              name = "lsfg-vk-no-derivative-works";
-              doInstallCheck = true;
-              installCheckPhase = ''
-                cd "$NIX_BUILD_TOP/$sourceRoot"
-                rm -r "$cmakeBuildDir"
-                if ! diff -r "$src" .; then
-                  echo "the source that was compiled is not the one upstream published, see the difference above. lsfg-vk is CC BY-NC-ND 4.0: NoDerivatives means a modified build may not be distributed. Change the toolchain or dependencies instead, or take it upstream"
-                  exit 1
-                fi
-              '';
-            };
+            lsfg-vk;
 
           checks.smoke =
             let
