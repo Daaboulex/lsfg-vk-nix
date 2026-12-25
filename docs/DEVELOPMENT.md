@@ -17,14 +17,14 @@ CI runs on every push to `main` and on pull requests, from
 Both are defined in [flake.nix](../flake.nix), next to the shared checks that
 come from the packaging standard.
 
-`no-derivative-works` reads [package.nix](../package.nix) and fails when any of
-these stops holding:
+`no-derivative-works` holds the package to lsfg-vk's licence, CC BY-NC-ND 4.0.
+NoDerivatives means a modified build may not be distributed. The check fails
+when any of these stops holding:
 
-- The package does not patch the source. No `patches`, `postPatch`, `prePatch`
-  or `substituteInPlace`. lsfg-vk is CC BY-NC-ND 4.0, and NoDerivatives means a
-  modified build may not be distributed.
+- The source that is compiled is the source that was fetched. The check builds
+  the package and compares the two trees, so it sees an edit made in any phase.
 - The licence is `licenses.cc-by-nc-nd-40`.
-- The source is named as `git.lsfg-vk.dev`.
+- The source is fetched from `https://git.lsfg-vk.dev/lsfg-vk.git`.
 
 `smoke` confirms that `bin/lsfg-vk-ui` exists in the built package and is
 executable. The package is a Vulkan layer and a Qt6 UI, with no headless
