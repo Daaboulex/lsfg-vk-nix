@@ -7,6 +7,12 @@ extra frames in Vulkan games on Linux with the frame generation of
 by THS. It is for people who own Lossless Scaling on Steam, and it covers
 native Linux games and Windows games run through Wine or Proton.
 
+nixpkgs carries lsfg-vk too, at upstream's releases: `pkgs.lsfg-vk` holds the
+layer and the command-line tool, `pkgs.lsfg-vk-ui` the graphical program. This
+flake follows upstream's `master` branch, so a change arrives before upstream
+releases it, and puts all three in one package. Its overlay replaces nixpkgs'
+`pkgs.lsfg-vk` with that package.
+
 The flake is set up for `x86_64-linux` and `aarch64-linux`, on nixos-unstable.
 Its checks build the package, run `lsfg-vk-cli validate` on a sample
 configuration and confirm that `lsfg-vk-ui` is in the result. Nothing in this
