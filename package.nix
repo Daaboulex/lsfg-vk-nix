@@ -48,7 +48,8 @@ stdenv.mkDerivation rec {
   ];
 
   passthru = lib.optionalAttrs stdenv.hostPlatform.isx86_64 {
-    layer32 = pkgsi686Linux.stdenv.mkDerivation {
+    # why: upstream works its pipelines out while compiling, and a 32-bit GCC runs out of address space on them
+    layer32 = pkgsi686Linux.clangStdenv.mkDerivation {
       inherit pname version src;
       nativeBuildInputs = [
         cmake
