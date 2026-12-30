@@ -120,6 +120,7 @@
           checks.gui-starts-bare = inputs.std.lib.guiStartsBare {
             inherit pkgs;
             app = self'.packages.lsfg-vk;
+            absent = { };
           };
 
           apps.lsfg-vk-ui = {
