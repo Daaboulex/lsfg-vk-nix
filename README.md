@@ -24,7 +24,8 @@ here as tried.
 One package, `lsfg-vk`, built from upstream source, with three parts:
 
 - The Vulkan layer. It is an implicit layer, so it loads for any Vulkan game.
-  You enable it per game, in the UI or through environment variables.
+  You enable it per game, in the UI or through environment variables. On
+  `x86_64-linux` it comes twice, for 64-bit and for 32-bit games.
 - `lsfg-vk-ui`, a graphical configuration program with per-game profiles.
 - `lsfg-vk-cli`, a command-line tool for benchmarking and for validating the
   configuration.

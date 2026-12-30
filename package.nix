@@ -7,6 +7,7 @@
   makeWrapper,
   vulkan-headers,
   vulkan-loader,
+  pkgsi686Linux,
   qt6,
 }:
 
@@ -45,6 +46,36 @@ stdenv.mkDerivation rec {
     "-DLSFGVK_MANAGED=ON"
     "-DLSFGVK_LAYER_LIBRARY_PATH=${placeholder "out"}/lib/liblsfg-vk-layer.so"
   ];
+
+  passthru = lib.optionalAttrs stdenv.hostPlatform.isx86_64 {
+    layer32 = pkgsi686Linux.stdenv.mkDerivation {
+      inherit pname version src;
+      nativeBuildInputs = [
+        cmake
+        pkg-config
+      ];
+      buildInputs = [
+        pkgsi686Linux.vulkan-headers
+        pkgsi686Linux.vulkan-loader
+      ];
+      cmakeFlags = [
+        "-DLSFGVK_LAYER_MULTILIB_X86=ON"
+        "-DLSFGVK_BUILD_LAYER=ON"
+        "-DLSFGVK_BUILD_UI=OFF"
+        "-DLSFGVK_BUILD_CLI=OFF"
+        "-DLSFGVK_MANAGED=ON"
+        "-DLSFGVK_LAYER_LIBRARY_PATH=${placeholder "out"}/lib/liblsfg-vk-layer.x86.so"
+      ];
+      meta = {
+        inherit (meta) license;
+      };
+    };
+  };
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isx86_64 ''
+    ln -s ${passthru.layer32}/share/vulkan/implicit_layer.d/VkLayer_LSFGVK_frame_generation.x86.json \
+      $out/share/vulkan/implicit_layer.d/
+  '';
 
   # Prevent wrapQtAppsHook from auto-wrapping all binaries —
   # the CLI doesn't use Qt and shouldn't get Qt env vars

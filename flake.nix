@@ -94,6 +94,29 @@
               touch "$out"
             '';
 
+          checks.layers-match-their-games =
+            pkgs.runCommand "lsfg-vk-layers-match-their-games"
+              {
+                nativeBuildInputs = [
+                  pkgs.file
+                  pkgs.jq
+                ];
+              }
+              ''
+                layer() {
+                  manifest=${self'.packages.lsfg-vk}/share/vulkan/implicit_layer.d/VkLayer_LSFGVK_frame_generation$1.json
+                  library=$(jq -er .layer.library_path "$manifest")
+                  kind=$(file --brief --dereference "$library")
+                  if [[ $kind != "ELF $2"* ]]; then
+                    echo "$manifest names $library, which is '$kind' and not a $2 library"
+                    exit 1
+                  fi
+                }
+                layer "" 64-bit
+                ${lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 "layer .x86 32-bit"}
+                touch "$out"
+              '';
+
           checks.gui-starts-bare = inputs.std.lib.guiStartsBare {
             inherit pkgs;
             app = self'.packages.lsfg-vk;
