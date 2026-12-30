@@ -4,6 +4,7 @@
   fetchgit,
   cmake,
   pkg-config,
+  makeDesktopItem,
   makeWrapper,
   vulkan-headers,
   vulkan-loader,
@@ -73,7 +74,26 @@ stdenv.mkDerivation rec {
     };
   };
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isx86_64 ''
+  # why: Qt names the window after the program's file, and upstream's entry waits for a name its program never sets
+  menuEntry = makeDesktopItem {
+    name = "gay.pancake.lsfg-vk-ui";
+    desktopName = "Configure lsfg-vk";
+    comment = "Easy to use configuration editor for lsfg-vk.";
+    exec = "lsfg-vk-ui";
+    icon = "gay.pancake.lsfg-vk-ui";
+    categories = [ "Settings" ];
+    keywords = [
+      "gaming"
+      "graphics"
+      "configuration"
+    ];
+    startupWMClass = "lsfg-vk-ui";
+  };
+
+  postInstall = ''
+    install -m644 ${menuEntry}/share/applications/* -t $out/share/applications
+  ''
+  + lib.optionalString stdenv.hostPlatform.isx86_64 ''
     ln -s ${passthru.layer32}/share/vulkan/implicit_layer.d/VkLayer_LSFGVK_frame_generation.x86.json \
       $out/share/vulkan/implicit_layer.d/
   '';
@@ -83,8 +103,10 @@ stdenv.mkDerivation rec {
   dontWrapQtApps = true;
 
   postFixup = ''
-    # Wrap UI with Qt environment + Vulkan loader
-    wrapQtApp $out/bin/lsfg-vk-ui \
+    # why: a wrapped program is called .lsfg-vk-ui-wrapped, and Qt reads no name from a file that starts with a dot
+    mkdir -p $out/libexec
+    mv $out/bin/lsfg-vk-ui $out/libexec/
+    makeQtWrapper $out/libexec/lsfg-vk-ui $out/bin/lsfg-vk-ui \
       --prefix LD_LIBRARY_PATH : "${vulkan-loader}/lib"
 
     # Wrap CLI with just Vulkan loader (no Qt needed)
